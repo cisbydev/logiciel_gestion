@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+
+{% block content %}
+    <h2>Liste des Articles</h2>
+    <h3>Ajouter Nouveau Article</h3>
+    {% for product in products %}
+        <div>
+            <h4>{{ product.name_product }}</h4>
+            <p><img src="{{ product.image_product.url }}" alt="{{ product.name_product }}" width="100"></p>
+            <p>Prix: {{ product.price_product }} f</p>
+            <p>Quantité: {{ product.quantity_product }}</p>
+            <p>Description: {{ product.description_product }}</p>
+            <p>Date: {{ product.date_product }}</p>
+        </div>
+    {% endfor %}
+{% endblock content %}
