@@ -3,7 +3,7 @@
 
 {% block content %}
     <h2>Liste des Articles</h2>
-    <h3>Ajouter Nouveau Article</h3>
+    <a href="{% url 'add_product' %}"><h3>Ajouter Nouveau Article</h3> </a>
     {% for product in products %}
         <div>
             <h4>{{ product.name_product }}</h4>
@@ -12,6 +12,24 @@
             <p>Quantité: {{ product.quantity_product }}</p>
             <p>Description: {{ product.description_product }}</p>
             <p>Date: {{ product.date_product }}</p>
+            <!-- <p>
+                <a href="{% url 'edit_product' product.id %}">Modifier</a>
+            </p>           
+            <p>
+                <a href="{% url 'delete_product' product.id %}">Spprimer</a>
+            </p> -->
+            <p>
+                <form action="{% url 'edit_product' product.id %}" >
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" >Modifier</button>
+                </form>                
+                <form action="{% url 'delete_product' product.id %}" >
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" >Supprimer</button>
+                </form>
+            </p>
         </div>
     {% endfor %}
 {% endblock content %}
