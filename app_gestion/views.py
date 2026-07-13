@@ -3,6 +3,7 @@ from .models import Product, Sale
 from .forms import ProductForm, SaleForm
 from django.contrib import messages 
 from django.db.models import Sum
+from django.utils import timezone
 
 
 
@@ -74,6 +75,10 @@ def make_sale(request):
     return render(request, "make_sale.html", {"form": form})
 
 
+
+
+
+
 def receipt_view(request, id_sale):
     # On récupère la vente spécifique
     sale = get_object_or_404(Sale, id=id_sale)
@@ -81,24 +86,39 @@ def receipt_view(request, id_sale):
 
 
 
-def dashboard_view(request):
-    # 1. Calcul du chiffre d'affaires total (la somme de toutes les ventes)
-    # S'il n'y a aucune vente, ça renvoie None, donc on utilise 'or 0' pour avoir 0
-    total_revenue = Sale.objects.aggregate(total=Sum('total_price'))['total'] or 0
+from django.utils import timezone
+# ... (garde tes autres imports)
 
-    # 2. Trouver le produit le plus vendu
-    # On groupe par produit, on additionne les quantités vendues, et on trie par ordre décroissant
+def dashboard_view(request):
+    # --- 1. Statistiques Globales ---
+    total_revenue = Sale.objects.aggregate(total=Sum('total_price'))['total'] or 0
+    total_margin = Sale.objects.aggregate(total=Sum('margin'))['total'] or 0
+
+    # --- 2. Statistiques du Jour ---
+    today = timezone.now().date()
+    sales_today = Sale.objects.filter(date_sale__date=today)
+    
+    revenue_today = sales_today.aggregate(total=Sum('total_price'))['total'] or 0
+    margin_today = sales_today.aggregate(total=Sum('margin'))['total'] or 0
+
+    # --- 3. Top Produit & Alertes ---
     top_product_data = Sale.objects.values('product__name_product').annotate(
         total_sold=Sum('quantity_sold')
     ).order_by('-total_sold').first()
 
-    # 3. Récupérer les articles en rupture de stock imminente (ex: moins de 5 en stock)
     low_stock_products = Product.objects.filter(quantity_product__lt=5)
+
+    # --- 4. Journal des 5 dernières ventes ---
+    recent_sales = Sale.objects.all().order_by('-date_sale')[:5]
 
     context = {
         'total_revenue': total_revenue,
+        'total_margin': total_margin,
+        'revenue_today': revenue_today,
+        'margin_today': margin_today,
         'top_product_data': top_product_data,
         'low_stock_products': low_stock_products,
+        'recent_sales': recent_sales,
     }
     
     return render(request, "dashboard.html", context)
