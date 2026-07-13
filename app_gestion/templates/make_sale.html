@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>Enregistrer une Vente</h2>
+    
+    <form action="" method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Valider la vente</button>
+    </form>
+
+    <br>
+    <a href="{% url 'index_views' %}">Retour à la liste des articles</a>
+{% endblock content %}

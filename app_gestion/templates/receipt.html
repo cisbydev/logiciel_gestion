@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div style="border: 1px dashed #000; padding: 20px; width: 300px; margin: 0 auto; text-align: center;">
+    <h2>TICKET DE CAISSE</h2>
+    <p>--------------------------------</p>
+    
+    <p><strong>Article :</strong> {{ sale.product.name_product }}</p>
+    <p><strong>Quantité :</strong> {{ sale.quantity_sold }}</p>
+    <p><strong>Prix unitaire :</strong> {{ sale.product.price_product }} f</p>
+    
+    <p>--------------------------------</p>
+    <h3>TOTAL : {{ sale.total_price }} f</h3>
+    <p>--------------------------------</p>
+    
+    <p>Date : {{ sale.date_sale|date:"d/m/Y H:i" }}</p>
+    <p><em>Merci de votre visite !</em></p>
+</div>
+
+<br>
+<div style="text-align: center;">
+    <button onclick="window.print()">🖨️ Imprimer le ticket</button>
+    <br><br>
+    <a href="{% url 'make_sale' %}">Nouvelle vente</a> | 
+    <a href="{% url 'index_views' %}">Retour à l'inventaire</a>
+</div>
+{% endblock content %}

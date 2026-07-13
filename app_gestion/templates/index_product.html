@@ -12,22 +12,15 @@
             <p>Quantité: {{ product.quantity_product }}</p>
             <p>Description: {{ product.description_product }}</p>
             <p>Date: {{ product.date_product }}</p>
-            <!-- <p>
-                <a href="{% url 'edit_product' product.id %}">Modifier</a>
-            </p>           
             <p>
-                <a href="{% url 'delete_product' product.id %}">Spprimer</a>
-            </p> -->
+                <!-- Un simple bouton qui redirige vers la page de modification -->
+                <a href="{% url 'edit_product' product.id %}"><button type="button">Modifier</button></a>
+            </p>                
             <p>
-                <form action="{% url 'edit_product' product.id %}" >
+                <!-- Un mini-formulaire en POST sécurisé pour la suppression -->
+                <form action="{% url 'delete_product' product.id %}" method="POST" style="display:inline;">
                     {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit" >Modifier</button>
-                </form>                
-                <form action="{% url 'delete_product' product.id %}" >
-                    {% csrf_token %}
-                    {{ form.as_p }}
-                    <button type="submit" >Supprimer</button>
+                    <button type="submit" onclick="return confirm('Êtes-vous sûr de vouloir supprimer cet article ?');">Supprimer</button>
                 </form>
             </p>
         </div>

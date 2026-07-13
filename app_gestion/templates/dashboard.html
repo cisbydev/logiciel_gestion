@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block content %}
+    <h2>📊 Tableau de Bord</h2>
+    
+    <div style="display: flex; gap: 20px; margin-bottom: 30px;">
+        <!-- Carte Chiffre d'Affaires -->
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 30%;">
+            <h3>Chiffre d'Affaires</h3>
+            <p style="font-size: 24px; color: green;"><strong>{{ total_revenue }} f</strong></p>
+        </div>
+
+        <!-- Carte Produit le Plus Vendu -->
+        <div style="border: 1px solid #ccc; padding: 20px; border-radius: 8px; width: 30%;">
+            <h3>Top Vente</h3>
+            {% if top_product_data %}
+                <p style="font-size: 20px;"><strong>{{ top_product_data.product__name_product }}</strong></p>
+                <p>Quantité écoulée : {{ top_product_data.total_sold }}</p>
+            {% else %}
+                <p>Aucune vente pour le moment.</p>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Section Alertes Stock -->
+    <div style="border: 1px solid #ff9999; padding: 20px; border-radius: 8px; background-color: #fff0f0;">
+        <h3 style="color: red;">⚠️ Alertes Stock Bas</h3>
+        <ul>
+            {% for product in low_stock_products %}
+                <li><strong>{{ product.name_product }}</strong> - Reste seulement : {{ product.quantity_product }}</li>
+            {% empty %}
+                <li>Tous les stocks sont à un bon niveau !</li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <br>
+    <a href="{% url 'index_views' %}">Retour à l'inventaire</a>
+{% endblock content %}
